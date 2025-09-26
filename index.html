@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Attendance System</title>
+</head>
+<body>
+    <h1>Employee Attendance System</h1>
+
+    <h2>Check-in</h2>
+    <form action="/check-in" method="POST">
+        <label>Employee ID:</label>
+        <input type="text" name="employee_id" required><br>
+        <label>Name:</label>
+        <input type="text" name="name" required><br>
+        <button type="submit">Check-in</button>
+    </form>
+
+    <h2>Check-out</h2>
+    <form action="/check-out" method="POST">
+        <label>Employee ID:</label>
+        <input type="text" name="employee_id" required><br>
+        <button type="submit">Check-out</button>
+    </form>
+
+    <h2>View Attendance</h2>
+    <form action="/attendance" method="GET">
+        <label>Employee ID:</label>
+        <input type="text" id="attendance_id" required><br>
+        <button type="button" onclick="getAttendance()">View</button>
+    </form>
+
+    <h3>Attendance Records:</h3>
+    <pre id="attendance_results"></pre>
+
+    <script>
+        function getAttendance() {
+            let empId = document.getElementById('attendance_id').value;
+            fetch(`/attendance/${empId}`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('attendance_results').textContent = JSON.stringify(data, null, 2);
+                })
+                .catch(error => console.error("Error fetching data:", error));
+        }
+    </script>
+</body>
+</html>
